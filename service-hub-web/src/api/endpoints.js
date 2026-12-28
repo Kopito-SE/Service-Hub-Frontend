@@ -49,18 +49,40 @@ export const catalog = {
 
 // ---- Checkout -------------------------------------------------------------
 export const checkout = {
-  guest: (body) => request("/api/v1/checkout/guest/", { method: "POST", body, auth: false }),
-  create: (body) => request("/api/v1/checkout/", { method: "POST", body }),
-  // A guest checkout is authorised by its token alone. If a login token were
-  // sent as well (someone signed in on another tab), the backend would see two
-  // identities and refuse, so send only the guest token in that case.
-  pay: (checkoutId, phone_number, guestToken) =>
+  guest: (body) => request("/api/v1/checkout/guest/", {method: "POST", body, auth: false,}),
+  create: (body) => request("/api/v1/checkout/", {method: "POST", body,}),
+
+  // STK Push - existing implementation preserved.
+  pay: (checkoutId, phone_number, guestToken) => 
     request(`/api/v1/checkout/${checkoutId}/pay/`, {
       method: "POST",
       body: { phone_number },
       auth: !guestToken,
-      headers: guestToken ? { "X-Guest-Checkout-Token": guestToken } : {},
+      headers: guestToken
+        ? { "X-Guest-Checkout-Token": guestToken }
+        : {},
     }),
+
+  //Paybill - guest or authenticated checkout.
+  paybill: (checkoutId, guestToken) =>
+    request(`/api/v1/checkout/${checkoutId}/paybill/`, {
+      method: "POST",
+      auth: !guestToken,
+      headers: guestToken
+        ? { "X-Guest-Checkout-Token": guestToken }
+        : {},
+    }),
+
+  // Retrieve payment status after PayBill initiation.
+  paymentStatus: (checkoutId, paymentId, guestToken) =>
+    request(`/api/v1/checkout/${checkoutId}/payments/${paymentId}/status/`, {
+      method: "GET",
+      auth: !guestToken,
+      headers: guestToken
+        ? { "X-Guest-Checkout-Token": guestToken }
+        : {},
+    }),
+
 };
 
 // ---- Bookings & payments (signed in) ---------------------------------------
