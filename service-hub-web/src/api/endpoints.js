@@ -39,12 +39,37 @@ function memo(key, fn) {
 
 export const catalog = {
   businesses: ({ page, page_size, category, search } = {}) =>
-    request("/api/v1/businesses/public/", { auth: false, query: { page, page_size, category, search } }),
-  business: (id) => memo(`b:${id}`, () => request(`/api/v1/businesses/public/${id}/`, { auth: false })),
+    request("/api/v1/businesses/public/", { 
+      auth: false, 
+      query: { 
+        page, 
+        page_size, 
+        category, 
+        search 
+      } 
+    }),
+
+  business: (id) => memo(`b:${id}`, () => 
+    request(`/api/v1/businesses/public/${id}/`, { 
+      auth: false 
+    }
+  )),
+
   services: (businessId) =>
     memo(`s:${businessId}`, () =>
-      request(`/api/v1/services/${businessId}/`, { auth: false }).then(list)
+      request(`/api/v1/services/${businessId}/`, { 
+        auth: false 
+      }).then(list)
     ),
+
+  occupiedSlots: (businessId, date) => 
+    request("/api/public/slots/", {
+      auth: false,
+      query: {
+        business_id: businessId,
+        date,
+      },
+    }),
 };
 
 // ---- Checkout -------------------------------------------------------------
@@ -94,7 +119,8 @@ export const bookings = {
 
 export const payments = {
   summary: (bookingId) => request("/api/payment/booking-summary/", { query: { booking_id: bookingId } }),
-  initiateMpesa: (body) => request("/api/payment/mpesa/initiate/", { method: "POST", body }),
+  initiateMpesa: (body) => request("/api/payment/mpesa/initiate/", { method: "POST", body, }),
+  initiatePaybill: (body) => request("/api/payment/mpesa/paybill/initiate/", { method: "POST", body, }),
   mpesaStatus: (id) => request(`/api/payment/${id}/mpesa/status/`, { method: "POST", body: {} }),
 };
 

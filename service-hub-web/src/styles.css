@@ -272,7 +272,7 @@ textarea.input { min-height: 88px; resize: vertical; }
 .success-mark { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; background: var(--lagoon); color: #fff; display: grid; place-items: center; font-size: 2rem; }
 
 /* ---------- My bookings ---------- */
-.tabs { display: flex; gap: 4px; border-bottom: 1.5px solid var(--mist-d); margin: 20px 0 24px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1.5px solid var(--mist-d); margin: 20px 0 24px; }
 .tabs button { background: none; border: 0; padding: 10px 14px; font: 700 0.95rem var(--font-body); color: var(--ink-2); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1.5px; }
 .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--mango); }
 .slips { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
@@ -288,6 +288,20 @@ textarea.input { min-height: 88px; resize: vertical; }
 .note.unread strong { font-weight: 700; }
 .note strong { font-weight: 500; display: block; }
 .note small { color: var(--ink-2); }
+
+/* Already-booked time slots */
+.time-grid label.time-slot-unavailable {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: #e5e7eb;
+  color: #6b7280;
+  text-decoration: line-through;
+  filter: grayscale(1);
+  pointer-events: none;
+}
+.time-grid label.time-slot-unavailable input {
+  cursor: not-allowed;
+}
 
 /* ---------- Schedule ---------- */
 .week { border-top: 1.5px solid var(--ink); }
